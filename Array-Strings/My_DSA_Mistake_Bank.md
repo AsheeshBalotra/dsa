@@ -29,32 +29,33 @@ What to record:
 
 Every mistake type, most repeated first. On a tie, the one that costs more in an interview comes first: no solution, then a wrong answer, then a wrong tool or complexity, then extra code. Number rows are code patterns and T rows are thinking gaps; their details and checks are in "Patterns" and "Thinking gaps" below. These categories roll up into 7 root causes, the mistakes in `My_DSA_Mistake_Patterns.md`, ranked by how often they happen. The "Root cause" column gives each row's mistake number there. Where it lists two, the second covers part of the row: 4's "two records of one fact" and T7's window state both count under 5.
 
-| #  | Mistake                                                             | Problems                            | Times | K: knew the logic | Cost                | Root cause |
-| -- | ------------------------------------------------------------------- | ----------------------------------- | ----- | ----------------- | ------------------- | ---------- |
-| L  | Logic: could not find the idea                                      | 49, 347, 128, 560, 974, 11, 33, 424 | 8     | n/a               | no solution         | 2          |
-| T6 | Adding special cases instead of finding the one rule                | 26, 33, 56, 435, 53, 54, 8          | 7     | n/a               | extra code, bugs    | 3          |
-| 1  | Assuming what a C++ call does                                       | 128, 380, 974, 34, 33, 139          | 6     |                   | wrong answer        | 1          |
-| T2 | Not working out the cost before coding                              | 15, 347, 128, 26, 139, 424          | 6     | n/a               | wrong complexity    | 4          |
-| 2  | Relying on truthiness, precedence or evaluation order               | 560, 974, 523, 26                   | 4     | 560, 523          | wrong answer        | 1          |
-| T4 | Letting the judge find my bugs                                      | 1010, 523, 128, 8                   | 4     | n/a               | wrong answer        | 6          |
-| 8  | Using a heavier structure or step than needed                       | 347, 15, 26, 55                     | 4     |                   | wrong complexity    | 4          |
-| 4  | Copy vs the real object, mixing containers, two records of one fact | 128, 380, 974                       | 3     | 380               | wrong answer        | 1, 5       |
-| 5  | Testing only typical inputs                                         | 1010, 128, 33                       | 3     | 1010, 128         | wrong answer        | 6          |
-| 7  | Storing the wrong thing in the state                                | 523, 11, 73                         | 3     | 523, 11           | wrong answer        | 5          |
-| T1 | Picking a tool before reading the constraints                       | 560, 974, 435                       | 3     | n/a               | wrong tool          | 7          |
-| T5 | Remembering the code instead of the idea                            | 49, 347                             | 2     | n/a               | no solution         | 2          |
-| 6  | Wrong maths when deriving the relation                              | 560, 974                            | 2     | 560               | wrong answer        | 2          |
-| T3 | Reusing a similar problem's code without the difference             | 523, 11                             | 2     | n/a               | wrong answer        | 7          |
-| T7 | Not spotting a variable-size sliding window behind the story        | 424                                 | 1     | n/a               | no solution         | 2, 5       |
-| 3  | Updating one structure but not the linked one                       | 380                                 | 1     | 380               | wrong answer        | 5          |
-| 9  | Wrong loop condition or bounds                                      | 54                                  | 1     |                   | wrong answer, crash | 6          |
+| #  | Mistake                                                             | Problems                                 | Times | K: knew the logic | Cost                | Root cause |
+| -- | ------------------------------------------------------------------- | ---------------------------------------- | ----- | ----------------- | ------------------- | ---------- |
+| L  | Logic: could not find the idea                                      | 49, 347, 128, 560, 974, 11, 33, 424, 739 | 9     | n/a               | no solution         | 2          |
+| T6 | Adding special cases instead of finding the one rule                | 8, 26, 33, 53, 54, 56, 253, 435          | 8     | n/a               | extra code, bugs    | 3          |
+| 1  | Assuming what a C++ call does                                       | 128, 380, 974, 34, 33, 139, 76           | 7     |                   | wrong answer        | 1          |
+| T2 | Not working out the cost before coding                              | 15, 347, 128, 26, 139, 424               | 6     | n/a               | wrong complexity    | 4          |
+| T4 | Letting the judge find my bugs                                      | 8, 128, 523, 875, 1010                   | 5     | n/a               | wrong answer        | 6          |
+| 2  | Relying on truthiness, precedence or evaluation order               | 560, 974, 523, 26                        | 4     | 560, 523          | wrong answer        | 1          |
+| 5  | Testing only typical inputs                                         | 33, 128, 875, 1010                       | 4     | 1010, 128         | wrong answer        | 6          |
+| 8  | Using a heavier structure or step than needed                       | 347, 15, 26, 55                          | 4     |                   | wrong complexity    | 4          |
+| 4  | Copy vs the real object, mixing containers, two records of one fact | 128, 380, 974                            | 3     | 380               | wrong answer        | 1, 5       |
+| 7  | Storing the wrong thing in the state                                | 523, 11, 73                              | 3     | 523, 11           | wrong answer        | 5          |
+| 6  | Wrong maths when deriving the relation                              | 253, 560, 974                            | 3     | 560               | wrong answer        | 2          |
+| T3 | Reusing a similar problem's code without the difference             | 11, 253, 523                             | 3     | n/a               | wrong answer        | 7          |
+| T1 | Picking a tool before reading the constraints                       | 560, 974, 435                            | 3     | n/a               | wrong tool          | 7          |
+| T5 | Remembering the code instead of the idea                            | 49, 347                                  | 2     | n/a               | no solution         | 2          |
+| T7 | Not spotting a variable-size sliding window behind the story        | 424                                      | 1     | n/a               | no solution         | 2, 5       |
+| 3  | Updating one structure but not the linked one                       | 380                                      | 1     | 380               | wrong answer        | 5          |
+| 9  | Wrong loop condition or bounds                                      | 54                                       | 1     |                   | wrong answer, crash | 6          |
 
 What the table shows so far:
-- T6 is my most repeated coding habit: 7 problems (26, 33, 56, 435, 53, 54, 8), and in most of them I had the idea. I code the process moment by moment ("if I am at this corner, ..."), so every moment becomes a branch. Item 8 of "Before I code, before I submit" prevents it (write the repeating unit first), and item 11 catches what is left (the simplify pass).
+- T6 is my most repeated coding habit: 8 problems (26, 33, 56, 435, 53, 54, 8, 253), and in most of them I had the idea. I code the process moment by moment ("if I am at this corner, ..."), so every moment becomes a branch. Item 8 of "Before I code, before I submit" prevents it (write the repeating unit first), and item 11 catches what is left (the simplify pass).
 - Pattern 2 is a habit: `if (m[key])` in 560, 974 and 523, three problems in a row.
-- Pattern 1 is never K. These are C++ facts I did not know, so writing them in the `../../cpp-notes/` notes fixes them. In 34 and 33, one day apart, I used the position `lower_bound` returns without checking `nums[lb] == target`. In 139, I thought `substr(i, 2)` takes `s[i]` plus two more characters.
-- In L, 4 of the 8 (49, 128, 560, 974) needed a transform before the lookup worked: a sorted key, a sequence start, a prefix sum, a remainder. 11 and 33 needed a rule that holds at every step instead: 11 drops the shorter side, 33 keeps the sorted half. In 424 the idea was right, but tied to a start index, so every start rescanned the range.
+- Pattern 1 is never K. These are C++ facts I did not know, so writing them in the `../../cpp-notes/` notes fixes them. In 34 and 33, one day apart, I used the position `lower_bound` returns without checking `nums[lb] == target`. In 139, I thought `substr(i, 2)` takes `s[i]` plus two more characters. In 76, I compared `size()` of two maps as if it counted letters, but it counts keys, and `[]` and `--` leave zero-count keys in the map.
+- In L, 4 of the 9 (49, 128, 560, 974) needed a transform before the lookup worked: a sorted key, a sequence start, a prefix sum, a remainder. 11 and 33 needed a rule that holds at every step instead: 11 drops the shorter side, 33 keeps the sorted half. In 424 the idea was right, but tied to a start index, so every start rescanned the range. 739 needed the monotonic stack, a row my own step 3 table already had.
 - Patterns 2, 3, 5 and 7 are mostly K. I had the idea and slipped while coding. The checklist catches these.
+- T3 is now a habit: 523, 11 and 253. Same story or same tool, but a different formula. In 253 the monotonic stack from 84 and 739 does not fit, because a value (the earliest end time), not a position, decides the next element (section 11 of `DSA_Techniques.md`).
 - 15 and 26 are both sorted arrays with duplicates, and both times I made extra work (a set, swaps to the end) and cleaned it up afterwards. Sorted means duplicates are neighbours: skip or overwrite them as I go.
 
 ---
@@ -120,6 +121,10 @@ int req = ((totalSumTillI % k) + k) % k;   // ✓ always 0..k-1 (section 1 of ..
 // 139: substr's length counts s[i] itself (section 4 of ../../cpp-notes/Notes_strings.md)
 s.substr(i, 2);                         // s[i] and s[i+1]: two characters, not s[i] plus two more
 for (int cut = 1; i + cut <= n; cut++)  // ✓ i + cut is one past the piece's end, so <= n
+
+// 76: size() counts keys, and zero-count keys stay in the map
+if (freqS.size() == freqT.size()) return 0;   // ✗ "aab" vs t = "ab": 2 == 2, "exactly t" with an extra a
+if (missing == 0) { /* window holds all of t */ }   // ✓ a counter updated as letters enter and leave
 ```
 
 ### 2. Relying on truthiness, precedence or evaluation order
@@ -181,7 +186,7 @@ ans += prefixSumModulo[req];                                  // ✓ one key (an
 
 ### 5. Testing only typical inputs
 
-**Check:** dry-run duplicates, empty or one element, boundary values (0, `k`, `INT_MIN`, `INT_MAX`), and for design problems remove then re-insert.
+**Check:** dry-run duplicates, empty or one element, boundary values (0, `k`, `INT_MIN`, `INT_MAX`, both ends of a search range), and for design problems remove then re-insert.
 ```cpp
 // 1010: when r == 0 the lookup is 60, which is never a remainder (0..59)
 hash.find(60 - req)                     // ✗ misses pairs of multiples of 60
@@ -190,6 +195,10 @@ count[(60 - r) % 60]                    // ✓ the outer % turns 60 into 0
 // 128: duplicates repeat the same walk
 for (int x : nums)                      // ✗ TLE when a start value appears many times
 for (int x : presentNums)               // ✓ the set holds each value once
+
+// 875: the search range started at speed 0, which is not a valid answer
+int low = 0;                            // ✗ mid reaches 0 when the answer is 1: banana / 0.0 is inf, inf to int is undefined
+int low = 1, high = maxPile;            // ✓ both ends are speeds that make sense
 ```
 
 ### 6. Wrong maths when deriving the relation
@@ -203,6 +212,10 @@ for (int x : presentNums)               // ✓ the set holds each value once
 // 560: wrong start index
 sum(j..i-1) == prefix[i-1] - prefix[j]       // ✗ also removes nums[j]
 sum(j..i-1) == prefix[i-1] - prefix[j-1]     // ✓
+
+// 253: compared the new meeting's end, not its start, with the earliest end
+while (!pq.empty() && endtime >= pq.top())    pq.pop();   // ✗ [[0,5],[1,10]]: 10 >= 5 frees a room still busy at time 1 -> 1
+while (!pq.empty() && startTime >= pq.top())  pq.pop();   // ✓ a room is free when its meeting ends by this start -> 2
 ```
 
 ### 7. Storing the wrong thing in the state
@@ -308,11 +321,18 @@ Patterns 1 to 8 are mistakes in the code. These are gaps in how I work on a prob
 11   best single pair        min(h[i], h[j]) * (j - i)              -> distance matters, max arrays lose it
 ```
 
-**Check:** when a problem looks like one I solved, write what differs (key, value, seed, extra condition, the shape of the formula) before reusing any code or tool.
+- 253: the monotonic stack from 84 and 739, used for "the room that frees first". My words: "I got confused in when to use monotonic stack and where to use priority queue." What differs is what decides the next element:
+```
+84, 739   position   the nearest bigger or smaller one      monotonic stack
+253       value      the smallest end time so far          min-heap
+```
+
+**Check:** when a problem looks like one I solved, write what differs (key, value, seed, extra condition, the shape of the formula, whether position or value decides the next element) before reusing any code or tool.
 
 ### T4. Letting the judge find my bugs
 
 - 1010, 523 and 128 each failed a submission (wrong answer or TLE) that a dry run of one edge case would have caught. In an interview there is no judge.
+- 875: `low = 0` was found by the judge on one test (`piles = [312884470]`, `h = 968709470`). Trying the smallest answer, speed 1, and the smallest bound, 0, by hand would have shown that 0 cannot be a speed.
 - 8: 4 wrong submissions. Listing the parts of the input, and for each part "missing? repeated? what ends it?", gives the edge cases before coding.
 
 **Check:** before submitting, dry-run one case from the pattern 5 list by hand.
@@ -330,6 +350,7 @@ Patterns 1 to 8 are mistakes in the code. These are gaps in how I work on a prob
 - 54: tracked `i` and `j` and picked the direction with four "which corner am I at?" checks. When `row_start == row_end` or `col_start == col_end`, two checks are true at once. The fixed order of four loops per round needs no position checks.
 - 53: `if (currSum > 0 && currSum + nums[i] > 0)`. The second condition is redundant: when `currSum > 0`, extending always beats restarting. The whole `if`/`else` is `currSum = max(x, currSum + x)`.
 - 56: two conditions the code already guaranteed. After sorting, an equal start already means `next[0] <= curr[1]`, so `curr[0] == next[0] ||` is redundant. `if (n == 1) return intervals;` is handled by the loop. Harmless, but each extra condition is one more thing to get wrong under pressure.
+- 253: `rooms` and `available` counters, a `while` that pops every finished room, and a two-key sort, where the rule is one `if`: reuse the earliest-ending room when it is free, else take a new one. The heap size is the answer.
 - 8: one loop with `digitFound` and `signFound` flags, for an input whose parts always come in the same order (spaces, sign, digits). One step per part, in sequence, needs no flags.
 
 **Check:** before coding, write the rule the loop keeps in one sentence. Before adding an `if` for a case, run the main rule on that case: it often already works. When a test fails, ask why the rule failed instead of adding an `if` for that input. More than 2 branches in a loop body, or a pointer moving backward, is the warning sign.
@@ -560,6 +581,22 @@ return true;
 
 ---
 
+## 76. Minimum Window Substring (H)
+
+**Result:** solved alone, accepted, 2026-11-19. The check inside my helper had a wrong assumption that the judge could not catch.
+
+**1. Compared `size()` of two maps to tell "exactly t" from "t plus more"** (pattern 1)
+- Wrote: after checking that every letter of `t` had enough count in the window, `if (freqS.size() == freqT.size()) return 0; return 1;`, with 0 meaning "exactly t" and 1 meaning "t plus more".
+- Wrong because: `size()` is the number of keys, not letters, and my map's keys are not what I assumed:
+  - `freqS[x.first]` in the check inserts a key with value 0 for every letter of `t` that is missing from the window.
+  - `freqS[s[start]]--` leaves the key in the map at 0 after the letter leaves, so the map keeps every letter it has ever seen.
+  - Equal key counts say nothing about equal letter counts. Window `"aab"`, t = `"ab"`: 2 keys against 2 returns 0, "exactly t", though the window has an extra `a`. After the `c` leaves `"cab"`: `{c:0, a:1, b:1}` has 3 keys against 2, so it returns 1, "more", though the window is exactly `t`.
+- Why it did not fail: the caller only tests `>= 0`, so 0 and 1 behave the same. The branch is dead code, and the three-way return was never needed: a `bool` is enough.
+- Fix: no size comparison. Keep `int need[128]` and an `int missing` counter, updated as letters enter and leave, so "does the window contain `t`" is `missing == 0` in O(1). The state method is in "State: what to keep, and how it changes", section 6 of `DSA_Techniques.md`.
+- Question that finds it: what does this call count, keys or values? What does `[]` do on a missing key, and what stays in the map after a count drops to 0?
+
+---
+
 ## 128. Longest Consecutive Sequence (M)
 
 **1. Could not see how to find the start of a sequence** (pattern L)
@@ -600,6 +637,30 @@ return true;
 - Plain recursion, I said O(n² log n): n² for the loops and O(log n) for `count`. But `unordered_set::count` is a hash lookup, O(1) on average (O(log n) is `set`), plus O(length) to hash a string key. And `solve(i)` is reached along many paths: on `"aaab"` with `["a", "aa", "aaa"]`, `solve(3)` ran 4 times, doubling with each extra `a`, so it is exponential.
 - With the memo, I said O(n²): n states × n cuts. But each cut copies and hashes a substring of up to n characters, so it is O(n³). `string s` passed by value also copies the string on every call.
 - Fix: work per state includes the cost of each operation inside the loop, not only how many times it runs.
+
+---
+
+## 253. Meeting Rooms II (M)
+
+**Result:** solved after two nudges, 2026-11-22: a yes that a min-heap of end times was the right structure, then the fix to compare the new meeting's start (not its end) with the heap top. Re-solve cold.
+
+**1. Used a monotonic stack where a value decides** (T3)
+- Wrote: a `stack<int>` of end times, "monotonic decreasing", popping while `endtime >= st.top()`.
+- Wrong because: the room I need is the one that ends first, which is decided by value, but a stack hands back the most recent end time. On `[[0,5],[1,10]]` the top is 10, while the room that frees first ends at 5. I saw it only after noticing it fails for different start times, then asked about a priority queue myself.
+- My words: "I got confused in when to use monotonic stack and where to use priority queue." The stack was the tool from 84, solved earlier that day.
+- Question that finds it: what decides the element I need next, its position or its value? Position: monotonic stack. Value: heap. See section 11 of `DSA_Techniques.md`.
+
+**2. Compared the new meeting's end with the earliest end, not its start** (pattern 6)
+- Wrote: `while (!pq.empty() && endtime >= pq.top())`.
+- Wrong because: a room is free when the earliest-ending meeting ends at or before the new meeting's **start**. On `[[0,5],[1,10]]` it popped the room still busy at time 1, so the answer was 1, not 2.
+- My reasoning: "we have sorted by start time, so every next meeting starts at or after the previous one." Sorting orders the starts among themselves only. It says nothing about a start against an end time, so the comparison is still needed.
+- Fix: `startTime >= pq.top()`.
+
+**3. More code than the rule needs** (T6)
+- Wrote: `rooms` and `available` counters, a `while` pop, and a two-key comparator (start ascending, end descending).
+- Simpler: sort by start. For each meeting, `if (!ends.empty() && ends.top() <= start) ends.pop();` then `ends.push(end);`. The answer is `ends.size()`: the heap holds one end time per room in use, so no counters.
+
+Not counted (a compile error, not a logic one): `pq.insert(x)` instead of `pq.push(x)`. Which name each container uses: section 1 of `../../cpp-notes/Notes_containers.md`.
 
 ---
 
@@ -706,6 +767,32 @@ return true;
 - Wrote: `if (prefixSumsSoFar[sumTillI - k]) ans += prefixSumsSoFar[sumTillI - k];`
 - Wrong because: every miss inserts a fake key with count 0. The answer was still right, because adding 0 changes nothing, but the map fills with junk entries.
 - Fix: `auto it = prefixSumsSoFar.find(sumTillI - k); if (it != prefixSumsSoFar.end()) ans += it->second;`
+
+---
+
+## 739. Daily Temperatures (M)
+
+**Result:** could not solve alone. Needed the pattern name (monotonic stack), then the state (a stack of the days still waiting for a warmer day), then wrote the code myself and it was accepted, 2026-11-20. What blocked me, in my words: I did not think of storing the index in the stack, or of keeping the smallest on top.
+
+**1. Did not find the monotonic stack** (pattern L)
+- The brute force was clear: for each day, scan forward for a warmer day, O(n²). The waste is that forward scan repeating work for every day.
+- Missing idea: each day is waiting for the first later day that beats it. Keep only the waiting days, as indexes in a stack. A new day answers every waiting day it beats: pop while it is warmer, write `i - top` for each, then push the new day. Each day is pushed and popped once, so O(n).
+- Why the index: the answer is a distance, `i - top`, and the temperature is still available as `temp[idx]`, so the index carries both. If the answer is a distance or a position, store the index.
+- Why the smallest on top: a new day can answer only the days cooler than it. If it cannot beat the top (the smallest), it cannot beat anything below, so popping stops at the first failure. The order maintains itself: after the pops, what is left is at least as warm as the new day.
+- How to find it: dry-run the waiting days after each day. The list is always decreasing from bottom to top, and each day only answers the days at the end of it.
+- My own step 3 table in `DSA_Approach_Framework.md` already has the row "scanning forward for the next bigger or smaller value -> monotonic stack", so the first hint pointed to a row I had.
+- Question that finds it: who is waiting on this answer, and which of them can the new element answer at once?
+
+---
+
+## 875. Koko Eating Bananas (M)
+
+**Result:** solved alone except for one failing test, then the fix was shown to me (`low = 0` to `low = 1`), 2026-11-22. The idea, a binary search on the speed with an O(n) check, was mine. Re-solve cold.
+
+**1. The search range started at 0** (pattern 5, T4)
+- Wrote: `int low = 0, high = 1e9;` and a check that added `ceil(banana / (double)speed)` to an `int`.
+- Wrong because: speed 0 is not a valid answer. `banana / 0.0` is `inf`, and converting `inf` to `int` is undefined behaviour: "runtime error: inf is outside the range of representable values of type 'int'" on `piles = [312884470]`, `h = 968709470`. There the answer is 1, so the search keeps moving `high` down and reaches `mid = 0`.
+- Fix: `low = 1` (the smallest speed that makes sense) and `high = max pile` (one pile per hour always finishes in time). Both ends must be valid answers, and the check must be safe for every `mid` the search can reach.
 
 ---
 

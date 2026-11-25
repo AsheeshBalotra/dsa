@@ -1,6 +1,6 @@
 # My DSA Mistake Patterns
 
-The refined learning from my mistake bank, `My_DSA_Mistake_Bank.md` (22 problems as of 2026-11-18): how I think when I go wrong, and how to think instead. The bank keeps the raw evidence, and its "Root cause" column says which mistake here each logged category feeds. Refresh this file every 10 new problems, and whenever a mistake repeats.
+The refined learning from my mistake bank, `My_DSA_Mistake_Bank.md` (26 problems as of 2026-11-22): how I think when I go wrong, and how to think instead. The bank keeps the raw evidence, and its "Root cause" column says which mistake here each logged category feeds. Refresh this file every 10 new problems, and whenever a mistake repeats.
 
 ---
 
@@ -8,24 +8,24 @@ The refined learning from my mistake bank, `My_DSA_Mistake_Bank.md` (22 problems
 
 1. **Process, not property (mistakes 2, 3):** I code each step I picture ("at this corner, go down"), so the fact that stays true never gets written down. Instead: say what is always true before coding.
 2. **Recognising, not checking (1, 2, 7):** a function's name, a familiar story or a half-remembered algorithm feels like understanding. Instead: treat recognition as a guess. Read the contract, compare the formulas, rebuild the idea.
-3. **The judge decides (1, 4, 6):** "Accepted" ends my thinking, but the judge hid a wrong call (26), slow code (15, 347) and edge cases (8, 128, 523, 1010). Instead: before saying "done", dry-run a boundary and cost each line.
+3. **The judge decides (1, 4, 6):** "Accepted" ends my thinking, but the judge hid a wrong call (26), slow code (15, 347) and edge cases (8, 128, 523, 875, 1010). Instead: before saying "done", dry-run a boundary and cost each line.
 
 ---
 
 ## How often I make each mistake
 
-| # | Mistake                                                   | Problems                                 | Times | Type                         | Cost                       |
-| - | --------------------------------------------------------- | ---------------------------------------- | ----- | ---------------------------- | -------------------------- |
-| 1 | Trusting the name of a C++ call                           | 26, 33, 34, 128, 139, 380, 523, 560, 974 | 9     | implementation error (C++)   | wrong answer, often silent |
-| 2 | Optimising the process instead of rewriting the condition | 11, 33, 49, 128, 347, 424, 560, 974      | 8     | conceptual gap               | no solution                |
-| 3 | Coding every situation instead of the one rule            | 8, 26, 33, 53, 54, 56, 435               | 7     | implementation error         | bugs, extra code           |
-| 4 | Judging cost by the shape of the code                     | 15, 26, 55, 128, 139, 347, 424           | 7     | conceptual gap (cost)        | wrong complexity           |
-| 5 | Storing things before deciding what they mean             | 11, 73, 380, 424, 435, 523               | 6     | implementation error (state) | wrong answer               |
-| 6 | Using the judge as my tester                              | 8, 33, 54, 128, 523, 1010                | 6     | edge-case oversight          | wrong answer, TLE, crash   |
-| 7 | Reusing a familiar solution because the story matches     | 11, 435, 523, 560, 974                   | 5     | incorrect intuition          | wrong tool                 |
+| # | Mistake                                                   | Problems                                      | Times | Type                         | Cost                       |
+| - | --------------------------------------------------------- | --------------------------------------------- | ----- | ---------------------------- | -------------------------- |
+| 2 | Optimising the process instead of rewriting the condition | 11, 33, 49, 128, 253, 347, 424, 560, 739, 974 | 10    | conceptual gap               | no solution                |
+| 1 | Trusting the name of a C++ call                           | 26, 33, 34, 76, 128, 139, 380, 523, 560, 974  | 10    | implementation error (C++)   | wrong answer, often silent |
+| 3 | Coding every situation instead of the one rule            | 8, 26, 33, 53, 54, 56, 253, 435               | 8     | implementation error         | bugs, extra code           |
+| 6 | Using the judge as my tester                              | 8, 33, 54, 128, 523, 875, 1010                | 7     | edge-case oversight          | wrong answer, TLE, crash   |
+| 4 | Judging cost by the shape of the code                     | 15, 26, 55, 128, 139, 347, 424                | 7     | conceptual gap (cost)        | wrong complexity           |
+| 5 | Storing things before deciding what they mean             | 11, 73, 380, 424, 435, 523                    | 6     | implementation error (state) | wrong answer               |
+| 7 | Reusing a familiar solution because the story matches     | 11, 253, 435, 523, 560, 974                   | 6     | incorrect intuition          | wrong tool                 |
 
 What the data says:
-- **Implementation is the widest gap:** mistakes 1, 3 and 5 appear in 17 of the 22 problems. Mistake 2 costs the most: it is the only one that ends with no solution.
+- **Implementation is the widest gap:** mistakes 1, 3 and 5 appear in 19 of the 26 problems. Mistake 2 costs the most: it is the only one that ends with no solution.
 - **Weakest topic:** prefix sum + hash map. Its 4 problems (523, 560, 974, 1010) produced 10 of the 17 categories in the bank.
 - **A written check is not enough:** `lower_bound` came back in 33 a day after I logged it in 34. A check only works if I run it.
 
@@ -33,7 +33,7 @@ What the data says:
 
 ## Mistake 1: Trusting the name of a C++ call
 
-9 problems: 26, 33, 34, 128, 139, 380, 523, 560, 974. Wrong answers, often ones the judge misses.
+10 problems: 26, 33, 34, 76, 128, 139, 380, 523, 560, 974. Wrong answers, often ones the judge misses.
 
 **Mindset:** *"I know what this does."* I use a call from what its name suggests, not from its contract. The judge rarely catches it (26 passed only because Clang evaluates arguments left to right), so the wrong belief never gets corrected.
 
@@ -42,7 +42,7 @@ What the data says:
 - `lower_bound` returns where the target would go: `[1]`, target 0 gives 0, which I reported as found.
 - I passed `begin() + end` as the range, but ranges are `[first, last)`, so `nums[end]` was never searched: `[5,7,1,3]`, target 3 gave -1.
 
-**Also:** 139 read `substr(i, 2)` as `s[i]` plus two more. 560, 974 and 523 used `if (m[key])`, which inserts the key, and a stored index 0 reads as false. 974 forgot that `%` can be negative, 26 put `i--` inside `swap(...)`, and 380 used `+ idx` on a set iterator.
+**Also:** 139 read `substr(i, 2)` as `s[i]` plus two more. 76 compared `size()` of two maps as if it counted letters: it counts keys, and `[]` and `--` leave zero-count keys in the map. 560, 974 and 523 used `if (m[key])`, which inserts the key, and a stored index 0 reads as false. 974 forgot that `%` can be negative, 26 put `i--` inside `swap(...)`, and 380 used `+ idx` on a set iterator.
 
 **Think instead:** *"What exactly does it promise?"* Before relying on a call, say its three clauses: what it **returns** (also when the thing is missing), its **range** (is the end excluded?) and what it **changes** (inserts, shifts, copies). If unsure, try it on 2 elements.
 
@@ -61,7 +61,7 @@ return (lb < n && nums[lb] == target) ? lb : -1;     // ✓ [1], target 0 -> -1
 
 ## Mistake 2: Optimising the process instead of rewriting the condition
 
-8 problems: 11, 33, 49, 128, 347, 424, 560, 974. No solution without a hint.
+10 problems: 11, 33, 49, 128, 253, 347, 424, 560, 739, 974. No solution without a hint.
 
 **Mindset:** *"I have a way, I just need the trick that makes it fast."* I simulate the story (replace, extend, look back from each `i`) and try to speed that scan up, or try to recall the algorithm (49, 347). The fast solution comes from rewriting the condition, not the scan.
 
@@ -70,6 +70,8 @@ return (lb < n && nums[lb] == target) ? lb : -1;     // ✓ [1], target 0 -> -1
 - It missed `"BAAA"`, k = 1. The best window starts with the B that gets replaced, so no start found it: 3 instead of 4.
 - It rescanned from every start: O(n²), about 10¹⁰ steps for n = 10⁵.
 - The missing thought: "when is one substring good?" Keep its most frequent letter and replace the rest: `length - maxFreq <= k`. That test needs no target and no start, and it fits a sliding window.
+
+**Also:** 253 compared the new meeting's end with the earliest end, not its start, because I thought sorting by start settled it. Sorting orders the starts among themselves, not against end times.
 
 **Think instead:** *"When is one candidate valid, and can I check that without a scan?"* Write the condition as a formula, then rewrite it in one of three ways: separate `i` and `j` (the inner loop becomes a lookup), find a fact true at every step (it rules something out), or find a test on one window. Check the rewrite on 2 or 3 numbers.
 
@@ -81,6 +83,8 @@ sum(j..i) % k == 0                      prefix[j-1] % k == prefix[i] % k       r
 is x the start of a run?                x - 1 is not in the set                count from starts (128)
 can this substring become one letter?   length - maxFreq <= k                  sliding window (424)
 which pair can never win?               any pair keeping the shorter line      two pointers (11)
+first later day warmer than i           pop every waiting day it beats         monotonic stack (739)
+is a room free for this meeting         the earliest end <= this start         min-heap of end times (253)
 ```
 
 Don't:
@@ -101,7 +105,7 @@ while ((right - left + 1) - maxFreq > k) { count[s[left] - 'A']--; left++; }
 
 ## Mistake 3: Coding every situation instead of the one rule
 
-7 problems: 8, 26, 33, 53, 54, 56, 435. Extra code and bugs, usually when I already had the idea.
+8 problems: 8, 26, 33, 53, 54, 56, 253, 435. Extra code and bugs, usually when I already had the idea.
 
 **Mindset:** *"Handle each case as it comes."* Every moment I picture becomes a branch, and each branch feels thorough. In my words: *"I end up overcomplicating the solution by adding more if and else."*
 
@@ -110,7 +114,7 @@ while ((right - left + 1) - maxFreq > k) { count[s[left] - 'A']--; left++; }
 - With one row or column left, two branches were true at once, and the `||` in the loop condition ran past the last row into `matrix[-1]`. It took 31 minutes, with hints.
 - The missing thought: the sides always come in the same order, so there is nothing to decide. Four loops in sequence, with two guards.
 
-**Also:** 8 used flags for which part of the input I was in, and took 4 wrong submissions. 435 had three branches though I knew the rule. 33 added two shortcuts, both buggy. 56 kept checks the sort already guaranteed. 26 swapped, then repaired.
+**Also:** 8 used flags for which part of the input I was in, and took 4 wrong submissions. 435 had three branches though I knew the rule. 33 added two shortcuts, both buggy. 56 kept checks the sort already guaranteed. 26 swapped, then repaired. 253 kept `rooms` and `available` counters next to a heap whose size is the answer.
 
 **Think instead:** *"What stays the same every round?"* Write the loop body as one "Repeat:" sentence, then:
 - Same order every time: write the steps in sequence.
@@ -196,7 +200,7 @@ if (!modExist) sumIdxMap[mod] = i;      // ✓ the first index, written once -> 
 
 ## Mistake 6: Using the judge as my tester
 
-6 problems: 8, 33, 54, 128, 523, 1010. Failed submissions and a crash.
+7 problems: 8, 33, 54, 128, 523, 875, 1010. Failed submissions and a crash.
 
 **Mindset:** *"It works on the example, so submit and see."* I test the typical case and let the judge find the rest. Boundaries sit at the ends of what the code computes, where I don't picture it running.
 
@@ -208,6 +212,7 @@ if (!modExist) sumIdxMap[mod] = i;      // ✓ the first index, written once -> 
 ```
 where boundaries hide       ask                                   my miss
 a computed key or index     can it reach k, n or -1?              1010: 60 - 0 = 60
+the ends of a search range  is `low` a valid answer?              875: speed 0 gave inf
 the smallest inputs         0, 1 and 2 elements?                  33: 2 elements, mid == start
 the last round of a loop    one row or column left?               54: || ran past the end
 repeated values             does a repeat redo the work?          128: duplicate starts, TLE
@@ -229,7 +234,7 @@ if (seen.count((60 - r) % 60)) ans += seen[(60 - r) % 60];    // ✓ 60 becomes 
 
 ## Mistake 7: Reusing a familiar solution because the story matches
 
-5 problems: 11, 435, 523, 560, 974. The wrong tool, then a wrong answer.
+6 problems: 11, 253, 435, 523, 560, 974. The wrong tool, then a wrong answer.
 
 **Mindset:** *"I've seen this before."* Recognising the story feels like understanding the problem, so I reuse the old tool without comparing the formulas or reading the constraints.
 
@@ -244,7 +249,7 @@ The two formulas:
 11   best single pair        min(h[i], h[j]) * (j - i)              -> distance counts, maxima lose it
 ```
 
-**Also:** 523 copied 974's `++`. 560 started as a sliding window, though negatives break it. 974 ignored that `%` can be negative. 435 missed the constraint `start < end`.
+**Also:** 253 used the monotonic stack from 84 and 739, but a value (the earliest end time), not a position, decides the next element: that needs a min-heap (section 11 of `DSA_Techniques.md`). 523 copied 974's `++`. 560 started as a sliding window, though negatives break it. 974 ignored that `%` can be negative. 435 missed the constraint `start < end`.
 
 **Think instead:** *"Same story, but is it the same formula?"* Read the constraints first (sorted? negatives? how big is n?). Write both formulas side by side, then the one word that differs. In the prefix-sum family it is one word each:
 ```

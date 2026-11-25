@@ -113,6 +113,7 @@ When to think of it:
 - **Bottom-up:** iteration + a table, starts from the base cases and loops in the direction where each state's inputs are already filled.
 - **Cost:** time = states × choices per state × cost per choice. Space = the table, plus the call stack for top-down. In 55: n states × up to n jumps × O(1) = O(n²). In 139: n states × n cuts × O(n) per cut (`substr` plus a hash) = O(n³), or O(n · L²) when the cuts stop at the longest word, length L.
 - **Without a memo:** count the paths that reach one state. In 139 the number of calls multiplies with every extra letter, so plain recursion is exponential.
+- **Converting top-down to bottom-up:** the 5 steps are in section 12 below.
 
 Full notes: sections 10 (recursion -> memoization -> iterative, top-down vs bottom-up, space optimisation, common bugs) and 11 (recursion direction) of `cpp-notes/CplusNotes.md`.
 
@@ -241,6 +242,7 @@ the max or min             26 counts, monotonic deque,  compare with x        th
 
 - **Leaving is the hard direction for a max or min.** When the largest element leaves, the new max is unknown without looking. With few possible values (26 letters), rescan the counts: O(26). Otherwise use a monotonic deque (1438, or 239 for a fixed size) or a `multiset` (O(log n) per step).
 - **The test decides the structure.** In 1004 the test is "zeros <= k", so one counter is enough. Picking a structure first can mean a map where one `int` would do.
+- **Letters of both cases:** one `vector<int>(58)` indexed by `c - 'A'`, instead of a map or 128 slots. See "Counting upper and lower case letters in one array", section 1 of `cpp-notes/Notes_strings.md`.
 
 ### Worked example: 424 Longest Repeating Character Replacement
 
@@ -403,3 +405,154 @@ x   result (binary)   result
 2   100               4       (the second 2 cancels the first)
                       -> 4
 ```
+
+---
+
+## 10. Binary search on the answer
+
+Used in: 875 Koko Eating Bananas (the problem itself), 1011 Capacity To Ship Packages Within D Days, 1283 Find the Smallest Divisor Given a Threshold, 1482 Minimum Number of Days to Make m Bouquets, 410 Split Array Largest Sum, 69 Sqrt(x) (the largest value that works).
+
+**Binary search on the answer:** binary search over the range of possible answers, not over the input. Guess a value `mid`, test it with a yes/no check `can(mid)` (usually one O(n) pass), and halve the range. O(n log M) time for a range of size M, O(1) space. Nothing is sorted: the candidates 1, 2, 3, ... are already in order.
+
+- **Why it works:** the check is **monotonic**. Once `can(x)` is true it stays true for every bigger `x` (when looking for the smallest value that works). The results read `false false false true true true`, and binary search finds where they flip.
+- **Why it is hard to spot:** the input array is never sorted or searched. What you search is the range of answers.
+
+When to think of it:
+- The question asks for the smallest value that works, or the largest one: "minimum speed", "least capacity", "minimize the maximum", "maximize the minimum".
+- **Once a value works, every bigger value works too, so the check flips only once.** For the largest value that works it is the other way round: once a value fails, every bigger one fails. This is the key test: if the results do not flip once, binary search does not apply.
+- Checking one candidate is easy (one greedy pass), but computing the answer directly is not.
+- The answer is a number in a known range (1 to `max`, 0 to `sum`, up to 10⁹), too big to try one by one.
+- Wording such as "within h hours", "in d days", "split into k parts".
+
+The four steps:
+1. Range: `low` is the smallest possible answer, and `high` is a value that always works.
+2. Write `can(x)`.
+3. Run the template below.
+4. Cost: the check times log of the range.
+
+Smallest value that works:
+```cpp
+int low = LOW, high = HIGH;       // HIGH must always work
+while (low < high) {
+    int mid = low + (high - low) / 2;
+    if (can(mid)) high = mid;     // mid works: the answer is mid or smaller
+    else low = mid + 1;           // mid fails: the answer is larger
+}
+return low;
+```
+
+- **Trap, the bounds:** `low` must be a valid answer. In 875, `low = 0` means speed 0, and `banana / 0` crashes. `high` must always work: in 875 it is the biggest pile.
+- **Trap, the check:** add up the totals in `long long` if they can pass `INT_MAX`.
+- **Largest value that works** (69 Sqrt(x)): flip the template and round `mid` up. With a round-down `mid`, `low = mid` never moves once `high == low + 1`, and the loop never ends:
+```cpp
+int mid = high - (high - low) / 2;    // rounds up; (high - low + 1) / 2 overflows at INT_MAX
+if (can(mid)) low = mid; else high = mid - 1;
+```
+
+Example, 875 Koko Eating Bananas on `piles = [3, 6, 7, 11]`, `h = 8`. `can(speed)` is true when the hours needed, the sum of `ceil(pile / speed)`, are at most `h`:
+```cpp
+auto can = [&](int speed) {
+    long long hours = 0;
+    for (int b : piles) hours += (b - 1) / speed + 1;   // ceil(b / speed), needs b >= 1
+    return hours <= h;
+};
+```
+
+Dry run, starting with `low = 1`, `high = 11`:
+```
+low  high  mid  hours  can(mid)   action
+1    11    6    6      true       high = 6
+1    6     3    10     false      low = 4
+4    6     5    8      true       high = 5
+4    5     4    8      true       high = 4
+4    4                            low == high: done
+-> 4
+```
+
+---
+
+## 11. Monotonic stack or priority queue?
+
+Used in:
+- Monotonic stack: 739 Daily Temperatures, 84 Largest Rectangle in Histogram
+- Priority queue: 253 Meeting Rooms II, 347 Top K Frequent Elements
+
+Both keep "the best candidates" in order, so they are easy to mix up. This is the one question that separates them:
+
+**What decides the element I need next: its position, or its value?**
+
+- **Position: monotonic stack.** The element you need is the nearest one on a side of the current index (the most recent one still alive). Items leave from the end only, and an item is dropped for good when a newer one makes it useless. Each item is pushed and popped once: O(n).
+- **Value: priority queue.** The element you need is the smallest or the largest of everything so far, wherever it sits. Items leave because they are used up or expired, not because a newer item beat them. Each push and pop costs O(log n).
+
+| Signal in the question                      | Stack                                | Priority queue                         |
+|---------------------------------------------|--------------------------------------|----------------------------------------|
+| What I want for each index                  | the nearest bigger or smaller one    | the best of everything so far          |
+| An element stops mattering when             | a newer one beats it                 | it is used up or has expired           |
+| Words in the question                       | next greater, previous smaller, span | k largest, earliest, cheapest, merge k |
+| Does the input order matter for the answer? | yes, left and right neighbours       | no, only the values                    |
+| Cost                                        | O(n)                                 | O(n log n)                             |
+
+Why the stack failed in 253 Meeting Rooms II:
+- The room you need is the one whose meeting **ends first**. That is decided by value (the smallest end time), not by position (the most recent meeting).
+- A stack hands back the most recent end time. For `[[0,5],[1,10]]` the top is 10, but the room that frees first is the one that ends at 5.
+- No end time can be thrown away as useless when a bigger one arrives: the 5 is still the next room to free. Nothing is "beaten", so a monotonic stack has nothing to pop. A min-heap keeps every end time and always shows the smallest.
+
+Quick test before choosing:
+1. Say what you need next in one phrase: "the nearest bigger one to my right" (stack), or "the smallest end time so far" (heap).
+2. Ask: if a newer element is better than an older one, can I delete the older one for good? Yes: stack. No, the older one may still be the answer later: heap.
+
+Related:
+- **Sliding window maximum (239)** is the stack idea with a `deque`: positions expire from the front as the window moves, and a newer bigger value still beats older ones.
+- **253 can also be solved without a heap:** sort the starts and the ends separately and walk both with two pointers. Same O(n log n).
+
+---
+
+## 12. Top-down to bottom-up DP (memoization to a table)
+
+Used in: 1143 Longest Common Subsequence, 139 Word Break, 72 Edit Distance, 70 Climbing Stairs.
+
+**What it is:** a recursive solution with a memo and a loop-filled table compute the same states. Converting means keeping the states and replacing the calls with table reads, filled in an order where every input is ready. Full notes: section 10 of `cpp-notes/CplusNotes.md`.
+
+The 5 steps:
+1. **Keep the state.** `dp[i][j]` means exactly what `solve(i, j)` returned.
+2. **Base case becomes table size and initial values.** If `solve` returns 0 for `i >= n1 || j >= n2`, make the table `(n1 + 1) x (n2 + 1)` filled with 0. The extra row and column are the base case, so the loops need no `if`.
+3. **Loop direction comes from the dependencies.** Look at which states a call asks for. If they all have larger indices, loop from large to small. The loop starts at the base case and moves back to the start.
+4. **Copy the transition.** Replace each `solve(a, b)` with `dp[a][b]`.
+5. **Return what the first call asked for.** `solve(0, 0)` becomes `dp[0][0]`.
+
+- **Trap, the wrong direction:** a loop that reads a cell before it is filled gives the initial 0 silently. Check that every `dp[...]` on the right side has a larger index than the cell on the left.
+- **Trap, the table size:** `n + 1`, not `n`. Without the extra row and column, `dp[i+1][j+1]` reads outside the table.
+- **Space:** `dp[i]` reads only row `i + 1` and its own row, so two 1-D rows are enough: O(n2) instead of O(n1 * n2).
+- **Choose top-down** when the fill order is unclear or many states are never reached. **Choose bottom-up** when the order is clear: no recursion stack, so no stack overflow.
+
+Example, 1143 Longest Common Subsequence. Top-down:
+```cpp
+int solve(int i, int j, string& a, string& b, vector<vector<int>>& dp) {
+    if (i >= a.size() || j >= b.size()) return 0;            // base case
+    if (dp[i][j] != -1) return dp[i][j];
+    int both = 0;
+    if (a[i] == b[j]) both = 1 + solve(i + 1, j + 1, a, b, dp);
+    return dp[i][j] = max({both, solve(i + 1, j, a, b, dp), solve(i, j + 1, a, b, dp)});
+}
+```
+Bottom-up, step by step:
+```cpp
+vector<vector<int>> dp(n1 + 1, vector<int>(n2 + 1, 0));      // step 2
+for (int i = n1 - 1; i >= 0; i--)                            // step 3
+    for (int j = n2 - 1; j >= 0; j--)
+        if (a[i] == b[j]) dp[i][j] = 1 + dp[i + 1][j + 1];   // step 4
+        else dp[i][j] = max(dp[i + 1][j], dp[i][j + 1]);
+return dp[0][0];                                             // step 5
+```
+When the characters match, taking both is always at least as good, so the `else` branch keeps only the other two.
+
+Dry run, `a = "abc"`, `b = "ac"`. Row `i`, column `j`, with the last row and column as the base case:
+```
+        j=0 'a'   j=1 'c'   j=2 (end)
+i=0 'a'    2         1         0
+i=1 'b'    1         1         0
+i=2 'c'    1         1         0
+i=3 (end)  0         0         0
+-> dp[0][0] = 2   ("ac")
+```
+Check, `dp[0][0]`: `a[0] == b[0]` is `'a' == 'a'`, so `1 + dp[1][1] = 1 + 1 = 2`.

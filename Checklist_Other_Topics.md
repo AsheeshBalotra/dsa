@@ -16,6 +16,8 @@ Use when: the input is a linked list. Most tricks are rewiring `next` pointers, 
 - [ ] 141. Linked List Cycle (E) [B N T]: slow and fast pointers meet only if there is a cycle
 - [ ] 21. Merge Two Sorted Lists (E) [B N T]: dummy head, attach the smaller node each step
 
+After these, 146 LRU Cache and the other cache problems are in [Checklist_Cache_Design.md](Checklist_Cache_Design.md).
+
 ## 2. Trees
 Use when: the input is a tree. Most answers combine the results from the left and right subtrees (DFS). Level questions use a queue (BFS).
 
@@ -35,6 +37,8 @@ Use when: "number of ways" or "min / max cost", and the answer for `i` is built 
 - [ ] 70. Climbing Stairs (E) [B N T]: `dp[i] = dp[i-1] + dp[i-2]`
 - [ ] 198. House Robber (M) [B N T]: `dp[i] = max(dp[i-1], dp[i-2] + nums[i])`
 - [ ] 322. Coin Change (M) [B N T]: `dp[a] = min(dp[a - coin] + 1)` over all coins, `-1` if unreachable
+
+More DP on arrays and strings (91. Decode Ways, 72. Edit Distance, 416. Partition Equal Subset Sum, 62. Unique Paths, 300. Longest Increasing Subsequence, 152. Maximum Product Subarray) is in the dynamic programming group of Extras in [Checklist_String_Array.md](Array-Strings/Checklist_String_Array.md). Its Round 3 order starts with the three problems above.
 
 ## 5. Graphs
 Use when: grids, connections, dependencies. The full graph list is in [graph-todo.txt](graphs/graph-todo.txt).

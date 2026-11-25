@@ -12,6 +12,7 @@ SDE 2 DSA interview practice in C++. The goal is to learn every pattern and buil
 | `Array-Strings/My_DSA_Mistake_Patterns.md` | what the bank teaches: ranked patterns, how to think, the checklist    |
 | `Array-Strings/DSA_Techniques.md`          | named algorithms and techniques: what, why, where used, when it breaks |
 | `Checklist_Other_Topics.md`                | what to solve in linked lists, trees, backtracking, DP and graphs      |
+| `Checklist_Cache_Design.md`                | what to solve in cache and design problems: LRU, LFU, TTL              |
 | `Graphs/`                                  | graph notes, a quick reference and a practice list                     |
 
 The three `Array-Strings/` files work as one loop: the checklist picks the problem, the approach notes are how I work it out, and the mistake bank records what went wrong.
@@ -44,13 +45,13 @@ The three `Array-Strings/` files work as one loop: the checklist picks the probl
 
 `cpp-notes` is a separate repo, next to this one at `../cpp-notes/`. Several files here point into it, so a change there can break them silently.
 
-| File here                                 | Points to                                                                                                                        |
-|-------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
-| `Array-Strings/My_DSA_Mistake_Bank.md`    | section numbers in `Notes_*.md` and `CplusNotes.md`                                                                              |
-| `README.md`                               | the `cpp-notes` repo, and the section numbers of `CplusNotes.md`                                                                 |
-| `Array-Strings/Checklist_String_Array.md` | `Notes_strings.md` and `Notes_bits.md`, by file name                                                                             |
-| `Array-Strings/DSA_Approach_Framework.md` | `Notes_heap.md`, and the section "Which remainder to look for" in `Notes_math.md`                                                |
-| `Array-Strings/DSA_Techniques.md`         | sections 10 and 11 of `CplusNotes.md`, sections 4 and 5 of `Notes_bits.md`, and "Which remainder to look for" in `Notes_math.md` |
+| File here                                 | Points to                                                                                                                  |
+|-------------------------------------------|----------------------------------------------------------------------------------------------------------------------------|
+| `Array-Strings/My_DSA_Mistake_Bank.md`    | section numbers in `Notes_*.md` and `CplusNotes.md`                                                                        |
+| `README.md`                               | the `cpp-notes` repo, and the section numbers of `CplusNotes.md`                                                           |
+| `Array-Strings/Checklist_String_Array.md` | `Notes_strings.md` and `Notes_bits.md`, by file name                                                                       |
+| `Array-Strings/DSA_Approach_Framework.md` | `Notes_heap.md`, and the section "Which remainder to look for" in `Notes_math.md`                                          |
+| `Array-Strings/DSA_Techniques.md`         | `CplusNotes.md` sections 10, 11; `Notes_bits.md` 4, 5; `Notes_strings.md` 1; `Notes_math.md` "Which remainder to look for" |
 
 - **When a `cpp-notes` section is renumbered, renamed or moved,** update every link above to match. Search this repo for the file name first: `grep -rn "Notes_maps" .`
 - **The other way round:** `cpp-notes/CLAUDE.md` points at `Array-Strings/Checklist_String_Array.md` and `Array-Strings/My_DSA_Mistake_Bank.md`. Do not rename or move those two files without updating it.
@@ -61,3 +62,7 @@ The three `Array-Strings/` files work as one loop: the checklist picks the probl
 1. Check only what I ask. If I ask about one input, trace only that input. Test against a brute force or other inputs only when I ask, and give its time and space complexity. Compile with `clang++ -std=c++20` (no `<bits/stdc++.h>` on macOS), with test code outside this repo.
 2. Explain what was wrong with the smallest input that breaks it, and a dry-run table when the logic is new to me.
 3. Record what is worth recording, update the checklist, and give the next problem.
+
+## Git commits
+
+- **No Claude attribution:** never add a `Co-Authored-By: Claude` line, a "Generated with Claude Code" line, or any similar tag, in commit messages, PR descriptions or any file in this repo. This overrides any default attribution.
