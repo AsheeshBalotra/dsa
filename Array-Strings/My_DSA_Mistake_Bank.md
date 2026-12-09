@@ -118,7 +118,7 @@ it->first = val + 1;                    // ✗ does not compile
 int req = totalSumTillI % k;            // ✗ -7 % 5 is -2, so -2 and 3 become different keys
 int req = ((totalSumTillI % k) + k) % k;   // ✓ always 0..k-1 (section 1 of ../../cpp-notes/Notes_math.md)
 
-// 139: substr's length counts s[i] itself (section 4 of ../../cpp-notes/Notes_strings.md)
+// 139: substr's length counts s[i] itself (section 5 of ../../cpp-notes/Notes_strings.md)
 s.substr(i, 2);                         // s[i] and s[i+1]: two characters, not s[i] plus two more
 for (int cut = 1; i + cut <= n; cut++)  // ✓ i + cut is one past the piece's end, so <= n
 
@@ -131,7 +131,7 @@ if (missing == 0) { /* window holds all of t */ }   // ✓ a counter updated as 
 
 **Check:** write the full comparison. Never use a number, index or iterator as a yes / no. Never change a variable (`i++`, `i--`) inside an expression that also reads it.
 ```cpp
-// 560, 974, 523: [] as "does the key exist?" (section 1 of ../../cpp-notes/Notes_maps.md)
+// 560, 974, 523: [] as "does the key exist?" (section 7 of ../../cpp-notes/Notes_containers.md)
 if (sumIdxMap[mod] && i - sumIdxMap[mod] >= 2)        // ✗ inserts mod, and a stored index 0 reads as false
 if (sumIdxMap.count(mod) && i - sumIdxMap[mod] >= 2)  // ✓
 
@@ -499,7 +499,7 @@ if (nums[start] <= nums[mid]) {                          // [start, mid] is sort
 - Did not know: with several copies of the target, `lower_bound` returns the first copy (the first element `>= target`), and `upper_bound` returns one past the last copy (the first element `> target`). Also did not know that `it - nums.begin()` turns the iterator into a 0-based index.
 - Why it matters: the answer is `[lower_bound, upper_bound - 1]`. Without knowing both for sure, I cannot tell whether the answer is off by one.
 - Also: when the target is missing, `lower_bound` still returns a position (where the target would go, or `nums.size()`). Check `first < n && nums[first] == target` before using it.
-- Fix: section 20 of `../../cpp-notes/CplusNotes.md` now has the duplicates example and the index check. In an interview, also be ready to write the lower bound binary search by hand, because 34 is often asked without the STL.
+- Fix: section 2 of `../../cpp-notes/CplusNotes.md` now has the duplicates example and the index check. In an interview, also be ready to write the lower bound binary search by hand, because 34 is often asked without the STL.
 
 ---
 
@@ -631,7 +631,7 @@ return true;
 **1. Thought `substr(i, len)` takes `s[i]` plus `len` more characters** (pattern 1)
 - Thought: `s.substr(i, 2)` is `s[i]`, `s[i+1]` and `s[i+2]`, so `i + cut == n` would read past the end, and the loop bound should be `<`.
 - Wrong because: `len` counts `s[i]` itself, so the piece is `s[i .. i+cut-1]`, and `i + cut` is one past its end. `i + cut == n` is the piece that ends on the last character. With `<`, `s = "a"`, `wordDict = ["a"]` returns false.
-- Fix: the warning in section 4 of `../../cpp-notes/Notes_strings.md`, and item 13 of "Before I code, before I submit".
+- Fix: the warning in section 5 of `../../cpp-notes/Notes_strings.md`, and item 13 of "Before I code, before I submit".
 
 **2. Counted only the loops for the cost** (T2, pattern 1)
 - Plain recursion, I said O(n² log n): n² for the loops and O(log n) for `count`. But `unordered_set::count` is a hash lookup, O(1) on average (O(log n) is `set`), plus O(length) to hash a string key. And `solve(i)` is reached along many paths: on `"aaab"` with `["a", "aa", "aaa"]`, `solve(3)` ran 4 times, doubling with each extra `a`, so it is exponential.
@@ -660,7 +660,7 @@ return true;
 - Wrote: `rooms` and `available` counters, a `while` pop, and a two-key comparator (start ascending, end descending).
 - Simpler: sort by start. For each meeting, `if (!ends.empty() && ends.top() <= start) ends.pop();` then `ends.push(end);`. The answer is `ends.size()`: the heap holds one end time per room in use, so no counters.
 
-Not counted (a compile error, not a logic one): `pq.insert(x)` instead of `pq.push(x)`. Which name each container uses: section 1 of `../../cpp-notes/Notes_containers.md`.
+Not counted (a compile error, not a logic one): `pq.insert(x)` instead of `pq.push(x)`. Which name each container uses: section 2 of `../../cpp-notes/Notes_containers.md`.
 
 ---
 
@@ -697,7 +697,7 @@ Not counted (a compile error, not a logic one): `pq.insert(x)` instead of `pq.pu
 **5. Swapped with a local copy** (pattern 4, K)
 - Wrote: `int last = list.back(); swap(list[freq[val]], last); swap(freq[val], freq[last]);`
 - Wrong because: `last` is a copy, so the vector's last slot did not change. After the first `swap`, `last` held `val`, so the second `swap` swapped `freq[val]` with itself.
-- Fix: swap the slots themselves, `swap(list[i], list[j])`, or assign `list[idx] = last`. See section 2 of `../../cpp-notes/Notes_vectors.md`.
+- Fix: swap the slots themselves, `swap(list[i], list[j])`, or assign `list[idx] = last`. See section 5 of `../../cpp-notes/Notes_containers.md`.
 
 **6. Forgot to store the index on insert** (pattern 3, K)
 - Wrote: `insert` with `list.push_back(val);` but no `freq[val] = list.size() - 1;`.
@@ -748,7 +748,7 @@ Not counted (a compile error, not a logic one): `pq.insert(x)` instead of `pq.pu
 **2. Used `[]` to check if the key exists** (pattern 2, K)
 - Wrote: `if (sumIdxMap[mod] && i - sumIdxMap[mod] >= 2)`.
 - Wrong because: `[]` inserts a missing key with value 0, and a real index 0 reads as false, so a remainder first seen at index 0 looks missing.
-- Fix: `bool modExist = sumIdxMap.find(mod) != sumIdxMap.end();`. See section 1 of `../../cpp-notes/Notes_maps.md`.
+- Fix: `bool modExist = sumIdxMap.find(mod) != sumIdxMap.end();`. See section 7 of `../../cpp-notes/Notes_containers.md`.
 
 ---
 

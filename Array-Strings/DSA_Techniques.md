@@ -115,7 +115,7 @@ When to think of it:
 - **Without a memo:** count the paths that reach one state. In 139 the number of calls multiplies with every extra letter, so plain recursion is exponential.
 - **Converting top-down to bottom-up:** the 5 steps are in section 12 below.
 
-Full notes: sections 10 (recursion -> memoization -> iterative, top-down vs bottom-up, space optimisation, common bugs) and 11 (recursion direction) of `cpp-notes/CplusNotes.md`.
+Full notes: sections 4 (recursion -> memoization -> iterative, top-down vs bottom-up, space optimisation, common bugs) and 5 (recursion direction) of `cpp-notes/CplusNotes.md`.
 
 ---
 
@@ -242,7 +242,7 @@ the max or min             26 counts, monotonic deque,  compare with x        th
 
 - **Leaving is the hard direction for a max or min.** When the largest element leaves, the new max is unknown without looking. With few possible values (26 letters), rescan the counts: O(26). Otherwise use a monotonic deque (1438, or 239 for a fixed size) or a `multiset` (O(log n) per step).
 - **The test decides the structure.** In 1004 the test is "zeros <= k", so one counter is enough. Picking a structure first can mean a map where one `int` would do.
-- **Letters of both cases:** one `vector<int>(58)` indexed by `c - 'A'`, instead of a map or 128 slots. See "Counting upper and lower case letters in one array", section 1 of `cpp-notes/Notes_strings.md`.
+- **Letters of both cases:** one `vector<int>(58)` indexed by `c - 'A'`, instead of a map or 128 slots. See "Counting upper and lower case letters in one array", section 2 of `cpp-notes/Notes_strings.md`.
 
 ### Worked example: 424 Longest Repeating Character Replacement
 
@@ -511,7 +511,7 @@ Related:
 
 Used in: 1143 Longest Common Subsequence, 139 Word Break, 72 Edit Distance, 70 Climbing Stairs.
 
-**What it is:** a recursive solution with a memo and a loop-filled table compute the same states. Converting means keeping the states and replacing the calls with table reads, filled in an order where every input is ready. Full notes: section 10 of `cpp-notes/CplusNotes.md`.
+**What it is:** a recursive solution with a memo and a loop-filled table compute the same states. Converting means keeping the states and replacing the calls with table reads, filled in an order where every input is ready. Full notes: section 4 of `cpp-notes/CplusNotes.md`.
 
 The 5 steps:
 1. **Keep the state.** `dp[i][j]` means exactly what `solve(i, j)` returned.

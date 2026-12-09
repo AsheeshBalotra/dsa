@@ -46,16 +46,15 @@ dsa/
 
 The C++ and STL notes are in their own repo, [cpp-notes](https://github.com/AsheeshBalotra/cpp-notes). Its longer notes, [`CplusNotes.md`](https://github.com/AsheeshBalotra/cpp-notes/blob/main/CplusNotes.md), by topic:
 
-| Topic                          | Sections                                                                                                            |
-|--------------------------------|---------------------------------------------------------------------------------------------------------------------|
-| Compiling and language basics  | 1 compilation pipeline, 3 boolean truthiness, 6 pointers vs references, 7 the `&` operator, 16 char vs int          |
-| Vectors, iterators and strings | 2 `[]` vs `.at()`, 4 `begin()` and `end()`, 5 iterator operations, 15 string reversal                               |
-| Searching and loops            | 8 binary search, 14 majority element, 17 loop off-by-one, 18 slow and fast pointers                                 |
-| Bits                           | 19 AND, OR, XOR, NOT and shifts: extra uses                                                                         |
-| Recursion and DP               | 10 dynamic programming, 11 recursion direction                                                                      |
-| Trees                          | 9 ancestors and lowest common ancestor, 12 tree recursion framework, 13 leaf vs null, 23 inorder and BST validation |
-| Sorting and heaps              | 20 `lower_bound` and `upper_bound`, 21 sort comparators, 22 priority queue and heap                                 |
-| Graphs                         | 24 BFS: mark visited at push time, 25 adjacency list vs matrix                                                      |
+| Topic                    | Sections                                                                                          |
+|--------------------------|---------------------------------------------------------------------------------------------------|
+| Searching and sorting    | 1 binary search, 2 `lower_bound` and `upper_bound`, 3 sort comparators                            |
+| Recursion and DP         | 4 dynamic programming, 5 recursion direction                                                      |
+| Trees                    | 6 ancestors and LCA, 7 tree recursion framework, 8 leaf vs null, 9 inorder and BST validation     |
+| Pointer and loop tricks  | 10 slow and fast pointers, 11 loop off-by-one, 12 majority element                                |
+| Graphs                   | 13 BFS: mark visited at push time, 14 adjacency list vs matrix                                    |
+
+The C++ and STL facts that used to be in the same file (iterators, pointers, bits, strings, heaps) are now in the `Notes_*.md` files of that repo.
 
 ## Graph notes
 

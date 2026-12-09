@@ -51,9 +51,9 @@ The three `Array-Strings/` files work as one loop: the checklist picks the probl
 | `README.md`                               | the `cpp-notes` repo, and the section numbers of `CplusNotes.md`                                                           |
 | `Array-Strings/Checklist_String_Array.md` | `Notes_strings.md` and `Notes_bits.md`, by file name                                                                       |
 | `Array-Strings/DSA_Approach_Framework.md` | `Notes_heap.md`, and the section "Which remainder to look for" in `Notes_math.md`                                          |
-| `Array-Strings/DSA_Techniques.md`         | `CplusNotes.md` sections 10, 11; `Notes_bits.md` 4, 5; `Notes_strings.md` 1; `Notes_math.md` "Which remainder to look for" |
+| `Array-Strings/DSA_Techniques.md`         | `CplusNotes.md` sections 4, 5; `Notes_bits.md` 4, 5; `Notes_strings.md` 2; `Notes_math.md` "Which remainder to look for" |
 
-- **When a `cpp-notes` section is renumbered, renamed or moved,** update every link above to match. Search this repo for the file name first: `grep -rn "Notes_maps" .`
+- **When a `cpp-notes` section is renumbered, renamed or moved,** update every link above to match. Search this repo for the file name first: `grep -rn "Notes_containers" .`
 - **The other way round:** `cpp-notes/CLAUDE.md` points at `Array-Strings/Checklist_String_Array.md` and `Array-Strings/My_DSA_Mistake_Bank.md`. Do not rename or move those two files without updating it.
 - **When I ask for a fix to go into `cpp-notes`,** link it from the mistake bank by section number, and check that the section exists.
 
