@@ -16,10 +16,10 @@ The refined learning from my mistake bank, `My_DSA_Mistake_Bank.md` (26 problems
 
 | # | Mistake                                                   | Problems                                      | Times | Type                         | Cost                       |
 | - | --------------------------------------------------------- | --------------------------------------------- | ----- | ---------------------------- | -------------------------- |
-| 2 | Optimising the process instead of rewriting the condition | 11, 33, 49, 128, 253, 347, 424, 560, 739, 974 | 10    | conceptual gap               | no solution                |
+| 2 | Optimising the process instead of rewriting the condition | 11, 33, 49, 128, 253, 347, 424, 560, 739, 974, 3738, 3872 | 12    | conceptual gap               | no solution                |
 | 1 | Trusting the name of a C++ call                           | 26, 33, 34, 76, 128, 139, 380, 523, 560, 974  | 10    | implementation error (C++)   | wrong answer, often silent |
 | 3 | Coding every situation instead of the one rule            | 8, 26, 33, 53, 54, 56, 253, 435               | 8     | implementation error         | bugs, extra code           |
-| 6 | Using the judge as my tester                              | 8, 33, 54, 128, 523, 875, 1010                | 7     | edge-case oversight          | wrong answer, TLE, crash   |
+| 6 | Using the judge as my tester                              | 8, 33, 54, 128, 523, 875, 1010, 3738          | 8     | edge-case oversight          | wrong answer, TLE, crash   |
 | 4 | Judging cost by the shape of the code                     | 15, 26, 55, 128, 139, 347, 424                | 7     | conceptual gap (cost)        | wrong complexity           |
 | 5 | Storing things before deciding what they mean             | 11, 73, 380, 424, 435, 523                    | 6     | implementation error (state) | wrong answer               |
 | 7 | Reusing a familiar solution because the story matches     | 11, 253, 435, 523, 560, 974                   | 6     | incorrect intuition          | wrong tool                 |
@@ -61,7 +61,7 @@ return (lb < n && nums[lb] == target) ? lb : -1;     // ✓ [1], target 0 -> -1
 
 ## Mistake 2: Optimising the process instead of rewriting the condition
 
-10 problems: 11, 33, 49, 128, 253, 347, 424, 560, 739, 974. No solution without a hint.
+12 problems: 11, 33, 49, 128, 253, 347, 424, 560, 739, 974, 3738, 3872. No solution without a hint.
 
 **Mindset:** *"I have a way, I just need the trick that makes it fast."* I simulate the story (replace, extend, look back from each `i`) and try to speed that scan up, or try to recall the algorithm (49, 347). The fast solution comes from rewriting the condition, not the scan.
 
@@ -200,7 +200,7 @@ if (!modExist) sumIdxMap[mod] = i;      // ✓ the first index, written once -> 
 
 ## Mistake 6: Using the judge as my tester
 
-7 problems: 8, 33, 54, 128, 523, 875, 1010. Failed submissions and a crash.
+8 problems: 8, 33, 54, 128, 523, 875, 1010, 3738. Failed submissions and a crash.
 
 **Mindset:** *"It works on the example, so submit and see."* I test the typical case and let the judge find the rest. Boundaries sit at the ends of what the code computes, where I don't picture it running.
 

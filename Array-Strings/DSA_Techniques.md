@@ -556,3 +556,56 @@ i=3 (end)  0         0         0
 -> dp[0][0] = 2   ("ac")
 ```
 Check, `dp[0][0]`: `a[0] == b[0]` is `'a' == 'a'`, so `1 + dp[1][1] = 1 + 1 = 2`.
+
+---
+
+## 13. Prefix and suffix arrays (fix one index)
+
+Used in:
+- 238 Product of Array Except Self: product of everything left of `i` times everything right of `i`
+- 42 Trapping Rain Water: `min(maxLeft[i], maxRight[i]) - h[i]`
+- 3738 Longest Non-Decreasing Subarray After Replacing at Most One Element: run ending at `i-1` + `i` + run starting at `i+1`
+- 1493 Longest Subarray of 1's After Deleting One Element: ones ending at `i-1` + ones starting at `i+1`
+- 845 Longest Mountain in Array: `up[i]` (rising run ending at `i`) and `down[i]` (falling run starting at `i`)
+
+**What it is:** when the answer at index `i` depends on everything to its left and everything to its right, precompute both sides once. `L[i]` is filled left to right, `R[i]` right to left, and the answer at `i` reads `L[i-1]` and `R[i+1]` in O(1). O(n) time, O(n) space.
+
+- **When to think of it:** "at most one change / delete / skip" on a contiguous run. Don't simulate the change: fix the changed index `i`, and join the best run on its left with the best run on its right.
+- **Why it works:** the left run and the right run do not depend on what happens at `i`, so they can be computed once instead of rescanned for every `i` (the O(n²) brute force).
+- **Breaks when the answer scores a pair of indices, not each index:** 11 Container With Most Water needs the distance between two lines, so "tallest on each side" is wrong there (two pointers instead). And with **k** changes instead of one, use a sliding window with a budget (424, 1004).
+- **Trap, the join condition:** the two runs join only if the neighbours fit together, here `nums[i-1] <= nums[i+1]`. `nums[i]` itself is the one being replaced, so never test it.
+- **Trap, the ends:** at `i = 0` there is no left run, and at `i = n-1` no right run. Use 0 for the missing side.
+
+Example, 3738 Longest Non-Decreasing Subarray After Replacing at Most One Element:
+```cpp
+int longestSubarray(vector<int>& nums) {
+    int n = nums.size();
+    if (n <= 2) return n;
+    vector<int> L(n, 1), R(n, 1);          // L[i]: run ending at i, R[i]: run starting at i
+    for (int i = 1; i < n; i++)
+        if (nums[i - 1] <= nums[i]) L[i] = L[i - 1] + 1;
+    for (int i = n - 2; i >= 0; i--)
+        if (nums[i] <= nums[i + 1]) R[i] = R[i + 1] + 1;
+
+    int ans = 1;
+    for (int i = 0; i < n; i++) {           // i = the element I replace
+        int left  = i > 0     ? L[i - 1] : 0;
+        int right = i < n - 1 ? R[i + 1] : 0;
+        ans = max({ans, left + 1, right + 1});
+        if (i > 0 && i < n - 1 && nums[i - 1] <= nums[i + 1])
+            ans = max(ans, left + 1 + right);   // nums[i] bridges the two runs
+    }
+    return ans;
+}
+```
+
+Dry run on `[1, 2, 3, 1, 2]`:
+```
+i   nums   L   R   left=L[i-1]   right=R[i+1]   join? nums[i-1] <= nums[i+1]   best at i
+0   1      1   3   0             2              no left side                   3
+1   2      2   2   1             1              1 <= 3 yes -> 1+1+1            3
+2   3      3   1   2             2              2 <= 1 no                      3
+3   1      1   2   3             1              3 <= 2 no                      4   ([1,2,3,x])
+4   2      2   1   1             0              no right side                  2
+                                                                               -> 4
+```

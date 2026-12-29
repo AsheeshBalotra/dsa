@@ -31,13 +31,13 @@ Every mistake type, most repeated first. On a tie, the one that costs more in an
 
 | #  | Mistake                                                             | Problems                                 | Times | K: knew the logic | Cost                | Root cause |
 | -- | ------------------------------------------------------------------- | ---------------------------------------- | ----- | ----------------- | ------------------- | ---------- |
-| L  | Logic: could not find the idea                                      | 49, 347, 128, 560, 974, 11, 33, 424, 739 | 9     | n/a               | no solution         | 2          |
+| L  | Logic: could not find the idea                                      | 49, 347, 128, 560, 974, 11, 33, 424, 739, 3738, 3872 | 11    | n/a               | no solution         | 2          |
 | T6 | Adding special cases instead of finding the one rule                | 8, 26, 33, 53, 54, 56, 253, 435          | 8     | n/a               | extra code, bugs    | 3          |
 | 1  | Assuming what a C++ call does                                       | 128, 380, 974, 34, 33, 139, 76           | 7     |                   | wrong answer        | 1          |
 | T2 | Not working out the cost before coding                              | 15, 347, 128, 26, 139, 424               | 6     | n/a               | wrong complexity    | 4          |
 | T4 | Letting the judge find my bugs                                      | 8, 128, 523, 875, 1010                   | 5     | n/a               | wrong answer        | 6          |
+| 5  | Testing only typical inputs                                         | 33, 128, 875, 1010, 3738                 | 5     | 1010, 128         | wrong answer        | 6          |
 | 2  | Relying on truthiness, precedence or evaluation order               | 560, 974, 523, 26                        | 4     | 560, 523          | wrong answer        | 1          |
-| 5  | Testing only typical inputs                                         | 33, 128, 875, 1010                       | 4     | 1010, 128         | wrong answer        | 6          |
 | 8  | Using a heavier structure or step than needed                       | 347, 15, 26, 55                          | 4     |                   | wrong complexity    | 4          |
 | 4  | Copy vs the real object, mixing containers, two records of one fact | 128, 380, 974                            | 3     | 380               | wrong answer        | 1, 5       |
 | 7  | Storing the wrong thing in the state                                | 523, 11, 73                              | 3     | 523, 11           | wrong answer        | 5          |
@@ -67,7 +67,7 @@ Built from the patterns and thinking gaps below. Run through it on every problem
 **Before coding**
 1. Constraints: sorted? negatives? duplicates? value range? (T1)
 2. Brute force as a formula, and its cost. Then the relation; test it on 2 or 3 numbers. (6, L)
-3. Shape of the formula: a sum over every index (per-index arrays fit), or a best pair (after one check, what can I rule out?), or the longest / shortest contiguous piece, often with a budget k (a variable-size sliding window: the four questions in section 6 of `DSA_Techniques.md`). (L, T3, T7)
+3. Shape of the formula: a sum over every index (per-index arrays fit), or a best pair (after one check, what can I rule out?), or the longest / shortest contiguous piece, often with a budget k (a variable-size sliding window: the four questions in section 6 of `DSA_Techniques.md`), or "at most one change / delete / skip" on a contiguous run (fix the changed index `i`, precompute the run on each side, join them at `i`: section 13 of `DSA_Techniques.md`). (L, T3, T7)
 4. Looks like a problem I solved? Write the one thing that differs before reusing its code or its tool. (T3)
 5. List every factor in the score. Does my idea keep all of them? Try a tiny input where they pull opposite ways. (5, 7)
 6. Write in one sentence what each structure's value means, and when it changes. Check the code computes that sentence. Store only what the later steps read: in 435 only the end, in 73 only which rows and columns. (3, 7)
@@ -280,6 +280,12 @@ if (!s.count(x - 1)) { /* count up from x */ }
 
 // 11: start at the widest pair. Any narrower pair that keeps the shorter line can't win, so drop it
 if (height[low] < height[high]) low++; else high--;
+
+// 3738: "at most one change": fix the changed index i, join the runs on both sides
+// L[i-1] + 1 + R[i+1]  when  nums[i-1] <= nums[i+1]
+
+// 3872: same shape, different join. The changed x must continue both runs, so
+// gap == 2*d, left diff == d, right diff == d  (a run of length 1 has no diff: skip its test)
 ```
 
 ---
@@ -826,6 +832,40 @@ Not counted (a compile error, not a logic one): `pq.insert(x)` instead of `pq.pu
 - Wrong because: for `r = 0`, `60 - 0 = 60`, which is never a remainder (`0..59`). Pairs of multiples of 60, like `[60, 120]`, were not counted.
 - Fix: look up `(60 - r) % 60`. The outer `% 60` turns 60 into 0 and leaves 1 to 59 unchanged.
 - Lesson: check the range of every computed key or index. If it can reach `k`, wrap it with `% k`.
+
+---
+
+## 3738. Longest Non-Decreasing Subarray After Replacing at Most One Element (M)
+
+**Result:** not solved, submitted a wrong answer; the full solution shown to me, 2026-12-16. Re-solve cold.
+
+**1. Simulated the replacement while walking, instead of trying every index as the replaced one** (pattern L)
+- Wrote: one pass. At the first break (`nums[i-1] > nums[i]`) set `nums[i] = nums[i-1]`, extend right from `i`, then reset `curr` and carry on with the changed array.
+- Wrong because: it commits to one choice. Raising `nums[i]` is one fix; lowering `nums[i-1]` is the other, and the code never tries it. `[2,1,1]` returns 2, the answer is 3 (replace the 2). The mutated value also stays in the array for the windows after it.
+- The idea I missed: "at most one change" means fix the changed index `i` and look at both sides. `L[i]` = run ending at `i`, `R[i]` = run starting at `i`, both precomputed. Answer at `i`: `L[i-1] + 1`, `R[i+1] + 1`, and `L[i-1] + 1 + R[i+1]` when `nums[i-1] <= nums[i+1]` (some value fits between them).
+- Signal I missed: "at most one replace / delete / skip" on a contiguous run. Same shape as 1493 (delete one), 1186 (delete one, max sum), 238 and 42 (left and right arrays).
+- The commented-out fix `i = j + 1; curr = j - i + 1;` sets `i` first, so `curr` is always 0. Compute from the old `i`, then move it.
+
+**2. Did not dry-run one element** (pattern 5)
+- `[5]` returns 0: `while (i < n)` never runs and `ans` starts at 0. The answer is 1. Start `ans` at `min(n, 1)`, or return `n` when `n <= 2`.
+
+---
+
+## 3872. Longest Arithmetic Sequence After Changing At Most One Element (M)
+
+**Result:** solved after a hint (level 2, the state: what `x` must satisfy at the join), 2026-12-17. Re-solve cold.
+
+**1. Built the left and right runs alone, but could not write the join condition** (pattern L)
+- Wrote: `left[i]` and `right[i]` (arithmetic run ending / starting at `i`, from the 3738 shape), then at the join `(nums[i+1] - nums[i-1])/2 == ` with the right side left blank.
+- Wrong because: in 3738 the join was one comparison of the neighbours (`nums[i-1] <= nums[i+1]`). Here the changed value `x` must continue both runs, so three things must agree: `nums[i+1] - nums[i-1] == 2*d`, the left run's diff is `d`, and the right run's diff is `d`. I tried to carry over a one-line test and had nothing to put on the right.
+- The idea I missed: write what `x` must satisfy first (`x = nums[i-1] + d` and `x + d = nums[i+1]`), then turn it into conditions.
+- Trap in the half-written line: `/2` truncates. An odd gap such as 3 gives `d = 1` and passes by mistake. Compare `gap == 2*d` (or check `gap % 2 == 0` first).
+- Signal I should have used: same shape as 3738 (section 13 of `DSA_Techniques.md`); only the join differs. Write the join in one sentence before reusing the code (check 4).
+
+**2. A run of length 1 has no difference** (missed edge case, found in review, not counted)
+- Wrote `left[0] = 0`, `right[n-1] = 0` and treated every `L`, `R` as a run with a diff. At `i = 1` the left side is just `nums[0]`, which puts no limit on `d`. `[5, 100, 9, 11]` with `i = 1`: `x = 7` gives `5, 7, 9, 11`, length 4, but a test that always compares diffs rejects it.
+- Fix: true lengths (1 at the ends), and test "`L < 2` or left diff == `d`", same for the right.
+- The "too many ifs" feeling came from these two edge cases, not from the idea. No code was written for the join, so T6 is not counted.
 
 ---
 

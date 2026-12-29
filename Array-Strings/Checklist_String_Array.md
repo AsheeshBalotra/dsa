@@ -6,7 +6,7 @@ One problem per idea. A problem is **core** if it is widely asked (in two or mor
 **★** = in a "top 25 interview questions" list. Its other 13 are in [Checklist_Other_Topics.md](../Checklist_Other_Topics.md).
 **Difficulty:** E / M / H. **Premium** problems have a free copy on LintCode (number given).
 
-**Progress:** 41 of 41 core solved. Also solved: 6 extras, 3 warm-ups.
+**Progress:** 41 of 41 core solved. Also solved: 8 extras, 3 warm-ups.
 
 **Order:** at most two problems in a row from one section, solved ones skipped. The first builds the concept, the second tests it. Before coding, say which pattern it is and why.
 ```
@@ -144,6 +144,8 @@ Optional, after the core. Only problems that teach something new are kept: a new
 - [ ] 338. Counting Bits (E) [B N]: `dp[i] = dp[i >> 1] + (i & 1)`
 - [ ] 371. Sum of Two Integers (M) [B N]: XOR for sum, AND + shift for carry
 - [ ] 50. Pow(x, n) (M) [N T]: fast power, `long long` for `INT_MIN`
+- [x] 3738. Longest Non-Decreasing Subarray After Replacing at Most One Element (M): "at most one change": fix the changed index `i`, `L[i-1] + 1 + R[i+1]` when `nums[i-1] <= nums[i+1]` `[Needs revision]`
+- [x] 3872. Longest Arithmetic Sequence After Changing At Most One Element (M): 3738 with a new join: the changed value must continue both runs, so `gap == 2*d` and both run diffs equal `d`; a run of length 1 has no diff `[Needs revision]`
 
 ### Dynamic programming on arrays and strings
 
